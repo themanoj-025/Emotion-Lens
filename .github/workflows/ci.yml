@@ -182,6 +182,9 @@ jobs:
   deploy-check:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # Deployment readiness is only meaningful once imports and tests pass;
+    # previously this job checked file existence alone.
+    needs: [page-imports, tests]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -293,6 +296,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Check for broken links in docs
+        # Third-party link availability must not block merges.
+        continue-on-error: true
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
