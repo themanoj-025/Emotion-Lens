@@ -380,9 +380,16 @@ jobs:
           cache: pip
 
       - name: Install test dependencies (pure-logic, no TensorFlow)
-        run: pip install pytest pytest-cov numpy pandas \
-          opencv-contrib-python-headless==4.14.0.94 fastapi==0.141.1 plotly==7.1.0 \
-          pillow==12.3.0 python-multipart==0.0.32 httpx2
+        # Versions are read from requirements.txt instead of being pinned here:
+        # the ad-hoc pins had drifted below what the app declares (fastapi
+        # 0.141.1 vs >=0.165.0, plotly 7.1.0 vs 7.2.0, pillow 12.3.0 vs 13.0.0,
+        # python-multipart 0.0.32 vs >=0.0.34), so the suite tested a stack the
+        # app does not support. TensorFlow stays excluded (tests don't import it).
+        run: |
+          pip install pytest pytest-cov numpy pandas
+          grep -E '^(opencv-contrib-python-headless|pillow|plotly|fastapi|python-multipart)' \
+            requirements.txt > /tmp/test-requirements.txt
+          pip install -r /tmp/test-requirements.txt
 
       - name: Run unit tests
         # python -m pytest puts the repo root on sys.path, which the tests
