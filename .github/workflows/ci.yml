@@ -386,7 +386,7 @@ jobs:
         # python-multipart 0.0.32 vs >=0.0.34), so the suite tested a stack the
         # app does not support. TensorFlow stays excluded (tests don't import it).
         run: |
-          pip install pytest pytest-cov numpy pandas
+          pip install pytest pytest-cov numpy pandas httpx2
           grep -E '^(opencv-contrib-python-headless|pillow|plotly|fastapi|python-multipart)' \
             requirements.txt > /tmp/test-requirements.txt
           pip install -r /tmp/test-requirements.txt
