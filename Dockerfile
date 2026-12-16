@@ -45,13 +45,7 @@ WORKDIR /app
 FROM base AS deps
 
 COPY requirements.txt ./
-RUN pip install --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt && \
-    # Upgrade build-time/transitive packages with known HIGH CVEs
-    # (setuptools PYSEC-2026-3447 fix 83.0.0, wheel CVE-2026-24049,
-    #  msgpack GHSA-6v7p-g79w-8964, jaraco.context CVE-2026-23949) —
-    # flagged by the CI trivy gate.
-    pip install --no-cache-dir --upgrade \
+RUN pip install --no-cache-dir --upgrade -r requirements.txt \
         "setuptools>=83.0.0" \
         "wheel>=0.46.2" \
         "msgpack>=1.2.1" \
