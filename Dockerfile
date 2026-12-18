@@ -32,7 +32,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # OpenCV/ML runtime libs (existing deps) + tini (PID 1) + curl (healthcheck).
 # upgrade: keep OS packages at Debian point releases so trivy CRITICAL/HIGH
 # scans stay clean on the pinned python:3.11-slim base snapshot.
-RUN apt-get update && apt-get upgrade -y && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
         tini \
         curl \
         libgl1 libglib2.0-0 libsm6 \
