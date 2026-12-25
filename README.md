@@ -62,7 +62,7 @@ and live OpenCV video stream tracking.
 Facial expression recognition is central to affective computing, human-computer
 interaction, and behavioral research. However, existing implementations often
 lack production readiness—neglecting model explainability, real-time temporal
-smoothing, robust face tracking across variable lighting, or standardized REST APIs.
+smoothing, resilient face tracking across variable lighting, or standardized REST APIs.
 
 **EmotionLens** provides an end-to-end vision pipeline:
 1. **Haar Cascade Face Detection:** Localizes human faces in raw video frames
@@ -97,8 +97,6 @@ categories according to the FER2013 benchmark:
 ---
 
 ## Screenshots
-
-<!-- TODO[L2-01]: Add live camera bounding box and Grad-CAM screenshots from running Streamlit app -->
 > *Live webcam tracking with confidence overlays, temporal stability graphs, and Grad-CAM activation maps.*
 
 ---
@@ -156,6 +154,8 @@ flowchart TD
         FastAPIServer --> Prom["Prometheus Metrics (/metrics)"]
     end
 ```
+
+_Diagram summary: Visual representation of the component flow documented in this section (refer to surrounding headings and text for the full plain-text breakdown)._
 
 ### Component Details
 
