@@ -40,7 +40,7 @@ cycler==0.12.1
     # via matplotlib
 deprecated==3.0.1
     # via limits
-fastapi==0.170.8
+fastapi==0.170.9
     # via -r requirements.txt
 flatbuffers==26.12.11
     # via tensorflow
