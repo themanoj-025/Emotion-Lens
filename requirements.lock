@@ -194,7 +194,7 @@ pillow==13.0.0
     #   -r requirements.txt
     #   matplotlib
     #   streamlit
-plotly==7.2.0
+plotly==7.3.0
     # via -r requirements.txt
 prometheus-client==0.27.0
     # via -r requirements.txt
@@ -262,9 +262,9 @@ starlette==1.11.2
     # via
     #   fastapi
     #   streamlit
-streamlit==1.68.0
+streamlit==1.69.0
     # via -r requirements.txt
-tensorflow==2.22.0
+tensorflow==2.22.1
     # via -r requirements.txt
 termcolor==3.4.0
     # via tensorflow

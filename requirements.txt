@@ -1,5 +1,5 @@
 # Core ML
-tensorflow==2.22.0
+tensorflow==2.22.1
 numpy==2.4.6
 # contrib variant required: OpenCV 5.x moved CascadeClassifier out of the
 # base module into xobjdetect, which ships only in the contrib package.
@@ -11,12 +11,12 @@ pillow==13.0.0
 kagglehub>=1.0.4
 
 # Streamlit
-streamlit==1.68.0
+streamlit==1.69.0
 
 # Visualization
 
 matplotlib==3.11.2
-plotly==7.2.0
+plotly==7.3.0
 
 
 # Utils
