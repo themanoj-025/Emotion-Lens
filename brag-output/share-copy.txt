@@ -1,0 +1,3 @@
+EmotionLens: Live webcam tracking with confidence overlays, temporal stability graphs, and Grad-CAM activation maps.
+
+https://github.com/themanoj-025/Emotion-Lens
