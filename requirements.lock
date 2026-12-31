@@ -17,7 +17,7 @@ asgiref==3.14.0
     # via opentelemetry-instrumentation-asgi
 astunparse==1.6.3
     # via tensorflow
-attrs==26.1.0
+attrs==26.2.0
     # via
     #   jsonschema
     #   referencing
